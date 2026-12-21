@@ -1009,8 +1009,7 @@ function DepositsPanel({ onChanged }: { onChanged: () => void }) {
 function WithdrawalsPanel({ onChanged }: { onChanged: () => void }) {
   const { toast } = useApp();
   const [status, setStatus] = useState('pending');
-  const { data, loading, error } = useAsync<{ withdrawals: WithdrawalRequest[] }>(`/admin/withdrawals${status ? `?status=${status}` : ''}`);
-  const { reload } = useAsync<{ withdrawals: WithdrawalRequest[] }>(`/admin/withdrawals${status ? `?status=${status}` : ''}`);
+  const { data, loading, error, reload } = useAsync<{ withdrawals: WithdrawalRequest[] }>(`/admin/withdrawals${status ? `?status=${status}` : ''}`);
   const [selected, setSelected] = useState<WithdrawalRequest | null>(null);
 
   const decide = async (decision: 'approve' | 'reject', note: string) => {
