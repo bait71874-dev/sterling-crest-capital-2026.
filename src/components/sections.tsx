@@ -3,7 +3,7 @@ import { api } from '../lib/api';
 import { Link } from '../lib/router';
 import { useApp } from '../lib/store';
 import type { Plan } from '../lib/types';
-import { Alert, Button, DemoBadge, Field, Input, Select, Textarea, btn } from './kit';
+import { Alert, Button, NoticeBadge, Field, Input, Select, Textarea, btn } from './kit';
 import { Reveal } from './ui';
 
 /* ------------------------------------------------------------------ Icons -- */
@@ -136,7 +136,7 @@ export function PlanCard({ plan, index = 0, compactAction = false }: { plan: Pla
           </Link>
           {!compactAction && (
             <p className={`mt-2.5 text-center text-[11px] ${featured ? 'text-navy-300' : 'text-slate-500'}`}>
-              Demonstration plan · no real funds are accepted
+              Proposed structure · subject to legal approval
             </p>
           )}
         </div>
@@ -172,7 +172,7 @@ export const FAQS: { category: string; q: string; a: string }[] = [
   {
     category: 'Getting started',
     q: 'What is Sterling Crest Capital?',
-    a: 'Sterling Crest Capital is a proposed international investment and financial services platform headquartered in London, United Kingdom. This environment is a fully functional demonstration of the client portal, administrator console and reporting experience.',
+    a: 'Sterling Crest Capital is a proposed international investment and financial services firm headquartered in London, United Kingdom. The platform brings together structured investment plans, a personal client portal and a disciplined administrator console.',
   },
   {
     category: 'Getting started',
@@ -187,12 +187,12 @@ export const FAQS: { category: string; q: string; a: string }[] = [
   {
     category: 'Plans & investments',
     q: 'What plans are shown?',
-    a: 'Three proposed demonstration tiers are displayed: Minimum ($200–$2,000), Maximum ($2,000–$10,000) and Premium ($10,000–$50,000). Each plan lists its indicative range, proposed duration, benefits and risk information.',
+    a: 'Three proposed tiers are displayed: Minimum ($200–$2,000), Maximum ($2,000–$10,000) and Premium ($10,000–$50,000). Each plan lists its indicative range, proposed duration, benefits and risk information.',
   },
   {
     category: 'Plans & investments',
     q: 'Are returns guaranteed?',
-    a: 'No. All plans are proposed demonstration structures pending legal approval. Investments carry risk, including the possible loss of capital, and no return, yield or performance figure is promised or guaranteed.',
+    a: 'No. All plans are proposed structures pending legal approval. Investments carry risk, including the possible loss of capital, and no return, yield or performance figure is promised or guaranteed.',
   },
   {
     category: 'Plans & investments',
@@ -200,14 +200,14 @@ export const FAQS: { category: string; q: string; a: string }[] = [
     a: 'Yes. Amounts are recorded against a USD base value and may be entered and displayed in USD, GBP, EUR, NGN, CAD, AUD or TRY. Conversion uses a live exchange-rate feed when available, with an indicative baseline shown otherwise.',
   },
   {
-    category: 'Demonstration environment',
+    category: 'Platform',
     q: 'Does this platform accept real money?',
     a: 'No. Real deposits are not accepted, withdrawals are not processed, and no simulated balance represents real money. Financial services would only be offered after the necessary legal and regulatory approvals, verified payment integrations and operational safeguards are in place.',
   },
   {
-    category: 'Demonstration environment',
+    category: 'Platform',
     q: 'Is the sample data in my dashboard real?',
-    a: 'Sample customers, plans, transactions and activity are clearly marked as demonstration data. Administrator actions update your dashboard records so you can evaluate the full product experience without any real funds being involved.',
+    a: 'Plans, applications, transactions and account activity are recorded in the platform database. Administrator decisions update your dashboard records automatically.',
   },
   {
     category: 'Account & security',
@@ -222,7 +222,7 @@ export const FAQS: { category: string; q: string; a: string }[] = [
   {
     category: 'Account & security',
     q: 'I forgot my password — what should I do?',
-    a: 'Use the “Forgot password” link on the sign-in page. You will receive a single-use, time-limited reset link. In this demonstration environment email delivery is simulated and the link is shown directly.',
+    a: 'Use the “Forgot password” link on the sign-in page. You will receive a single-use, time-limited reset link. If email delivery is not yet configured, the link is shown directly.',
   },
   {
     category: 'Account & security',
@@ -252,8 +252,8 @@ export function FaqAccordion({ items, defaultOpen = 0 }: { items: { q: string; a
 /* ------------------------------------------------------------------- Steps -- */
 export const STEPS = [
   { n: '01', title: 'Create your account', text: 'Register with your personal details and a secure password. Every account is individual and protected by role-based permissions.' },
-  { n: '02', title: 'Verify your email address', text: 'Confirm your email using the time-limited verification link. In the demonstration environment the link is presented directly so you can complete the flow.' },
-  { n: '03', title: 'Choose a proposed plan', text: 'Compare the Minimum, Maximum and Premium demonstration tiers, then submit an application in any of seven supported currencies.' },
+  { n: '02', title: 'Verify your email address', text: 'Confirm your email using the time-limited verification link. If email delivery is not yet configured, the link is presented directly so you can complete the flow.' },
+  { n: '03', title: 'Choose a proposed plan', text: 'Compare the Minimum, Maximum and Premium tiers, then submit an application in any of seven supported currencies.' },
   { n: '04', title: 'Track, review and learn', text: 'Follow each application, request and decision in your dashboard. Administrators record decisions with notes, and every update appears automatically.' },
 ];
 
@@ -352,7 +352,7 @@ export function SupportForm({ defaultCategory = 'general', subjectLabel = 'Subje
       {isCustomer && <p className="text-xs text-slate-500">Your message will be linked to your registered account so you can track the conversation in your portal.</p>}
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" loading={busy} size="lg">Send message</Button>
-        <p className="text-xs text-slate-500">Demonstration desk · replies are recorded in the platform.</p>
+        <p className="text-xs text-slate-500">Client services desk · replies are recorded in the platform.</p>
       </div>
     </form>
   );

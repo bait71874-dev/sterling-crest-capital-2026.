@@ -4,7 +4,7 @@ import { Link, navigate, useRoute } from '../lib/router';
 import { useApp } from '../lib/store';
 import type { AuthUser } from '../lib/types';
 import { ArrowRight } from '../components/PublicLayout';
-import { Alert, Badge, Button, DemoBadge, Field, Input, Logo, btn } from '../components/kit';
+import { Alert, Badge, Button, NoticeBadge, Field, Input, Logo, btn } from '../components/kit';
 import { Reveal } from '../components/ui';
 
 /* ------------------------------------------------------------ Auth shell -- */
@@ -19,7 +19,7 @@ function AuthShell({
   subtitle?: string;
   children: ReactNode;
 }) {
-  const { demoMode } = useApp();
+  const { service } = useApp();
   return (
     <div className="relative min-h-screen overflow-hidden bg-navy-900">
       <div className="hero-backdrop" aria-hidden="true" />
@@ -39,7 +39,7 @@ function AuthShell({
               <div className="mb-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-600">{eyebrow}</span>
-                  {demoMode && <DemoBadge label="Demonstration environment" />}
+                  {service && <NoticeBadge label="Secure client access" />}
                 </div>
                 <h1 className="mt-2 font-display text-3xl font-semibold text-navy-900 sm:text-4xl">{title}</h1>
                 {subtitle && <p className="mt-2 text-sm leading-relaxed text-slate-600">{subtitle}</p>}
@@ -50,7 +50,7 @@ function AuthShell({
         </main>
 
         <footer className="pb-4 pt-6 text-center text-[11px] leading-relaxed text-white/45">
-          <p>© Sterling Crest Capital · London, United Kingdom · Demonstration platform — no real deposits or withdrawals.</p>
+          <p>© Sterling Crest Capital · London, United Kingdom · Client services and investment management.</p>
         </footer>
       </div>
     </div>
@@ -62,7 +62,7 @@ function DevLink({ link, note, label = 'Open secure link' }: { link: string; not
     <div className="mt-4 rounded-xl border border-gold-300 bg-gold-50 px-4 py-3">
       <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">Email delivery not connected</p>
       <p className="mt-1 text-sm text-gold-800">
-        {note || 'In this demonstration environment the email is not sent. Use the secure link below instead.'}
+        {note || 'Email delivery is not yet configured, so the secure link is shown below instead.'}
       </p>
       <a
         href={link}
@@ -124,7 +124,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthShell eyebrow="Client portal" title="Sign in to your account" subtitle="Access your individual demonstration portfolio, transaction records and secure messages.">
+    <AuthShell eyebrow="Client portal" title="Sign in to your account" subtitle="Access your individual investment portfolio, transaction records and secure messages.">
       <form className="space-y-4" onSubmit={submit} noValidate>
         {error && (
           <Alert kind="error">
@@ -190,7 +190,7 @@ export function RegisterPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!agree) {
-      setError('Please confirm you understand this is a demonstration platform.');
+      setError('Please confirm you have read and accept the risk disclosure.');
       return;
     }
     setLoading(true);
@@ -232,14 +232,14 @@ export function RegisterPage() {
           </Link>
         </div>
         <p className="mt-5 text-xs leading-relaxed text-slate-500">
-          Email delivery is not connected in this demonstration environment, so the verification link is shown here instead of being sent.
+          Email delivery is not yet configured, so the verification link is shown here instead of being sent.
         </p>
       </AuthShell>
     );
   }
 
   return (
-    <AuthShell eyebrow="Open your portal" title="Create your account" subtitle="Register to explore the demonstration client portal. No real funds are accepted.">
+    <AuthShell eyebrow="Open your portal" title="Create your account" subtitle="Register to open your personal client account and portal.">
       <form className="space-y-4" onSubmit={submit} noValidate>
         {error && <Alert kind="error">{error}</Alert>}
         <div className="grid gap-4 sm:grid-cols-2">
@@ -275,7 +275,7 @@ export function RegisterPage() {
         <label className="flex items-start gap-3 rounded-xl border border-mist-200 bg-mist-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-gold-500" />
           <span>
-            I understand that Sterling Crest Capital is operating a demonstration platform. Simulated balances are not real money, no deposits are accepted and no withdrawals are processed.
+            I confirm I have read the risk disclosure: investments carry risk including loss of capital, no returns are guaranteed, and real-money settlement is only enabled once authorised.
           </span>
         </label>
         <Button type="submit" loading={loading} size="lg" className="w-full">
@@ -337,7 +337,7 @@ export function VerifyEmailPage() {
   }, []);
 
   return (
-    <AuthShell eyebrow="Email verification" title="Activate your account" subtitle="Verification confirms your email address and activates access to the demonstration client portal.">
+    <AuthShell eyebrow="Email verification" title="Activate your account" subtitle="Verification confirms your email address and activates access to the client portal.">
       <form className="space-y-4" onSubmit={verify}>
         {state === 'error' && <Alert kind="error">{message}</Alert>}
         {state === 'done' && <Alert kind="success">{message}</Alert>}

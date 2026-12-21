@@ -156,7 +156,7 @@ export function StatusBadge({ status }: { status: string }) {
   return <Badge tone={statusTone(status)}>{status.replace(/_/g, ' ')}</Badge>;
 }
 
-export function DemoBadge({ label = 'Demonstration data' }: { label?: string }) {
+export function NoticeBadge({ label = 'Client platform' }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-300/60 bg-gold-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-700">
       <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />

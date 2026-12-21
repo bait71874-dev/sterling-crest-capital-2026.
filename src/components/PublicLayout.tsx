@@ -225,18 +225,17 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="mt-12 rounded-2xl border border-gold-300/15 bg-white/[0.03] p-5 text-xs leading-relaxed text-navy-200">
-            <p className="font-semibold uppercase tracking-[0.18em] text-gold-300">Risk and demonstration notice</p>
+            <p className="font-semibold uppercase tracking-[0.18em] text-gold-300">Risk notice</p>
             <p className="mt-2">
-              Sterling Crest Capital is presented as a demonstration platform. Investment plans shown are proposed demonstration structures pending legal
-              approval. Investments carry risk, including the possible loss of capital; no returns are promised or guaranteed. No real deposits are accepted,
-              no withdrawals are processed and no simulated balance represents real money. Financial services would only be offered after the necessary legal
-              and regulatory approvals, verified payment integrations and operational safeguards are in place.
+              Investment plans shown are proposed structures pending legal approval. Investments carry risk, including the possible loss of capital;
+              no returns are promised or guaranteed. Balances shown in the client portal are ledger records: real-money deposits and withdrawals are only
+              enabled once the necessary legal and regulatory approvals, verified payment integrations and operational safeguards are in place.
             </p>
           </div>
 
           <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-navy-300 sm:flex-row sm:items-center">
             <p>© {new Date().getFullYear()} Sterling Crest Capital. All rights reserved.</p>
-            <p>Demonstration environment · Simulated records only</p>
+            <p>London, United Kingdom · Client portal and investment services</p>
           </div>
         </div>
       </footer>

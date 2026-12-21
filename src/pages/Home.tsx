@@ -4,7 +4,7 @@ import { Link } from '../lib/router';
 import { useApp } from '../lib/store';
 import type { Plan } from '../lib/types';
 import { ArrowRight } from '../components/PublicLayout';
-import { DemoBadge, StatusBadge, btn } from '../components/kit';
+import { NoticeBadge, StatusBadge, btn } from '../components/kit';
 import { FaqAccordion, FAQS, Icon, PlanGrid, SectionHeading, STEPS } from '../components/sections';
 import { Reveal } from '../components/ui';
 
@@ -17,7 +17,7 @@ const SERVICES = [
   {
     icon: 'layers',
     title: 'Structured investment plans',
-    text: 'Clearly defined demonstration tiers with transparent ranges, proposed durations, benefits and risk information.',
+    text: 'Clearly defined tiers with transparent ranges, proposed durations, benefits and risk information.',
   },
   {
     icon: 'globe',
@@ -40,7 +40,7 @@ const PILLARS = [
 
 const AT_A_GLANCE = [
   { label: 'Proposed headquarters', value: 'London, United Kingdom' },
-  { label: 'Operating model', value: 'Demonstration platform' },
+  { label: 'Operating model', value: 'Client portal platform' },
   { label: 'Reporting currencies', value: 'USD · GBP · EUR · NGN · CAD · AUD · TRY' },
   { label: 'Plan tiers', value: 'Minimum · Maximum · Premium' },
 ];
@@ -119,7 +119,7 @@ export function Home() {
               </div>
               <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-navy-200">Available balance</p>
               <p className="mt-1 font-display text-[2.6rem] font-semibold leading-none text-white tabular-nums">{formatMoney(8452000)}</p>
-              <p className="mt-2 text-[11px] text-navy-300">Illustrative demonstration figure — not a real account and not real money.</p>
+              <p className="mt-2 text-[11px] text-navy-300">Illustrative portal preview — figures shown are sample records.</p>
 
               <div className="mt-6 grid grid-cols-3 gap-3">
                 {[
@@ -137,7 +137,7 @@ export function Home() {
               <div className="mt-6">
                 <div className="flex justify-between text-[11px] text-navy-200">
                   <span>Illustrative allocation</span>
-                  <span>Demonstration mix</span>
+                  <span>Portfolio mix</span>
                 </div>
                 <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-white/10">
                   <span className="w-[28%] bg-gold-400" />
@@ -155,7 +155,7 @@ export function Home() {
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
                   <div>
                     <p className="text-sm font-medium text-white">Deposit request</p>
-                    <p className="text-[11px] text-navy-300">Bank transfer · demonstration ledger</p>
+                    <p className="text-[11px] text-navy-300">Bank transfer · client ledger</p>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-semibold text-white tabular-nums">+{formatMoney(250000)}</p>
@@ -165,7 +165,7 @@ export function Home() {
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
                   <div>
                     <p className="text-sm font-medium text-white">Investment application</p>
-                    <p className="text-[11px] text-navy-300">Premium demonstration plan</p>
+                    <p className="text-[11px] text-navy-300">Premium plan</p>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-semibold text-white tabular-nums">{formatMoney(1500000)}</p>
@@ -204,8 +204,8 @@ export function Home() {
                   communication. Every screen of the platform — from plan comparison to portfolio records — is built around those principles.
                 </p>
                 <p>
-                  The environment you are viewing is a complete demonstration of the platform: registration, verification, the client portal and the
-                  administrator console are fully connected to a live database. Figures and plans are clearly labelled as demonstration data.
+                  Registration, email verification, the client portal and the
+                  administrator console are fully connected to the platform database. Records update as soon as an administrator makes a decision.
                 </p>
               </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -240,7 +240,7 @@ export function Home() {
                   <div className="mt-6 rounded-2xl border border-gold-200/70 bg-gold-50/70 p-4 text-xs leading-relaxed text-gold-700">
                     <p className="font-semibold uppercase tracking-wider">Regulatory position</p>
                     <p className="mt-1.5 text-[#6d5222]">
-                      Sterling Crest Capital does not claim any licence, registration or regulatory approval. Plans are proposed demonstration structures pending
+                      Sterling Crest Capital does not claim any licence, registration or regulatory approval. Plans are proposed structures pending
                       legal review; no real financial services are offered.
                     </p>
                   </div>
@@ -291,7 +291,7 @@ export function Home() {
                 tone="light"
                 eyebrow="Investment plans"
                 title="Three tiers, clearly defined."
-                subtitle="Proposed demonstration plans pending legal approval. Each tier sets out its indicative range, proposed duration, benefits and risk information."
+                subtitle="Proposed investment plans pending legal approval. Each tier sets out its indicative range, proposed duration, benefits and risk information."
               />
             </Reveal>
             <Reveal delay={100}>
@@ -307,7 +307,7 @@ export function Home() {
 
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-navy-200">
             <span className="inline-flex items-center gap-1.5 font-semibold text-gold-200">Important:</span>
-            no returns are promised or guaranteed, and no real deposits are accepted in this demonstration environment.
+            no returns are promised or guaranteed, and real-money deposits are only enabled once the service is authorised.
           </p>
         </div>
       </section>
@@ -350,7 +350,7 @@ export function Home() {
               <SectionHeading
                 eyebrow="Frequently asked questions"
                 title="Answers before you commit"
-                subtitle="Straightforward information about plans, security, currencies and the demonstration environment."
+                subtitle="Straightforward information about plans, security, currencies and settlement status."
               />
               <div className="mt-8">
                 <Link to="/faq" className={btn('navy', 'md')}>
@@ -435,7 +435,7 @@ export function Home() {
               Experience the complete Sterling Crest Capital platform
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-              Registration takes a few moments. Explore your personal dashboard, submit demonstration applications and watch administrator decisions flow
+              Registration takes a few moments. Open your personal dashboard, submit investment applications and see administrator decisions reflected in your records
               through in real time.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -448,7 +448,7 @@ export function Home() {
                 </Link>
               )}
             </div>
-            <p className="mt-6 text-xs text-slate-500">Demonstration environment · no real deposits, withdrawals or investment performance.</p>
+            <p className="mt-6 text-xs text-slate-500">Proposed plans subject to legal approval · no returns are guaranteed.</p>
           </Reveal>
         </div>
       </section>
