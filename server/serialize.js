@@ -44,6 +44,8 @@ export function txOut(row) {
   };
 }
 
+export const transactionOut = txOut;
+
 export function investmentOut(row) {
   return {
     id: row.id,
