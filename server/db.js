@@ -443,7 +443,7 @@ async function seed() {
   // Pending application for c1
   run(
     `INSERT INTO investment_applications (reference, customer_id, plan_id, plan_name, amount_usd_minor, display_currency, display_amount_minor, duration_days, status, note, is_demo, created_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
     ['INV-200102', c1, planIds[2], 'Premium Plan', 1000000, 'USD', 1000000, 365, 'pending', 'Demonstration application awaiting review', 1, iso(1)],
   );
   // Active investment for c2 (Minimum plan)
@@ -468,7 +468,7 @@ async function seed() {
   // Completed withdrawal request for c1
   run(
     `INSERT INTO withdrawal_requests (reference, customer_id, amount_usd_minor, display_currency, display_amount_minor, method, destination, note, status, admin_note, is_demo, created_at, reviewed_at, reviewed_by)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     ['WDR-400102', c1, 100000, 'USD', 100000, 'Bank transfer', 'Demo account ending 4417', 'Demonstration withdrawal (sample record)', 'approved', 'Processed in demonstration environment', 1, iso(18), iso(18), DEMO_ACCOUNTS.admin.email],
   );
 
