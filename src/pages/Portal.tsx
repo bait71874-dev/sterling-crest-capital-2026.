@@ -58,11 +58,11 @@ function StatCard({ label, value, hint, tone = 'navy' }: { label: string; value:
   );
 }
 
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
+function Row({ label, value, children }: { label: string; value?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-2 border-b border-mist-200 py-2.5 last:border-0 text-sm">
       <span className="text-slate-500">{label}</span>
-      <span className="text-right font-medium text-navy-800">{value}</span>
+      <span className="text-right font-medium text-navy-800">{value ?? children}</span>
     </div>
   );
 }
@@ -871,7 +871,7 @@ function NotificationsTab({
                 {!n.isRead ? (
                   <Button size="sm" variant="outline" onClick={() => markOne(n.id)}>Mark as read</Button>
                 ) : (
-                  <Badge toneSlate={undefined as never} tone="slate">Read</Badge>
+                  <Badge tone="slate">Read</Badge>
                 )}
               </div>
               <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{n.body}</p>

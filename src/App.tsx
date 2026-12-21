@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { AppProvider, useApp } from './lib/store';
 import { Link, navigate, useRoute } from './lib/router';
 import { PublicLayout } from './components/PublicLayout';
@@ -14,7 +14,7 @@ import {
 import { Portal } from './pages/Portal';
 import { Admin } from './pages/Admin';
 
-const PUBLIC_ROUTES: Record<string, () => JSX.Element> = {
+const PUBLIC_ROUTES: Record<string, () => ReactNode> = {
   '/': Home,
   '/about': About,
   '/plans': Plans,

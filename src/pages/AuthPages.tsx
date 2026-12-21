@@ -28,7 +28,7 @@ function AuthShell({
           <Link to="/" className="shrink-0">
             <Logo tone="light" />
           </Link>
-          <Link to="/" className={btn('ghost-light', 'sm')}>
+          <Link to="/" className={btn('outlineLight', 'sm')}>
             Back to website
           </Link>
         </header>
